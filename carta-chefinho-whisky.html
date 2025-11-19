@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Carta para Chefinho</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #f4f7fb 0, #d9e2f2 40%, #b9c7dd 100%);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .wrapper { text-align: center; }
+    .title { margin-bottom: 16px; font-size: 1.1rem; color: #1f2933; opacity: 0.9; }
+    .subtitle { margin-bottom: 22px; font-size: 0.9rem; color: #4b5563; opacity: 0.9; }
+    .paper-container { perspective: 1200px; display: inline-block; }
+    .paper {
+      width: 290px; max-width: 100vw; height: 180px; background: #ffffff; border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.28); position: relative; cursor: pointer;
+      overflow: hidden; transform-style: preserve-3d; transform-origin: top center;
+      transition: transform .7s cubic-bezier(0.16,1,0.3,1), box-shadow .4s ease;
+    }
+    .paper::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, #f0f4f9 0%, #ffffff 50%, #e5ebf5 100%);
+      opacity: 1; transition: opacity .6s ease;
+    }
+    .paper::after {
+      content: ""; position: absolute; top: 50%; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(148,163,184,0.6), transparent);
+      opacity: 1; transition: opacity .4s ease;
+    }
+    .front-text {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 8px; z-index: 2; color: #111827; font-size: .95rem;
+      padding: 18px; pointer-events: none;
+    }
+    .front-text span { font-weight: 600; }
+    .front-icon { font-size: 1.6rem; }
+    .message {
+      position: absolute; inset: 0; padding: 20px 18px; opacity: 0; transform: translateY(15px);
+      transition: opacity .55s ease .25s, transform .55s ease .25s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .message-text { font-size: 1rem; line-height: 1.5; color: #111827; }
+    .paper.open {
+      height: 260px; transform: translateY(-6px) rotateX(0deg);
+      box-shadow: 0 24px 50px rgba(15,23,42,0.35); border-radius: 14px;
+    }
+    .paper.open::before, .paper.open::after, .paper.open .front-text {
+      opacity: 0; pointer-events: none;
+    }
+    .paper.open .message { opacity: 1; transform: translateY(0); }
+    .paper:not(.open):hover {
+      transform: translateY(-4px) rotateX(-6deg);
+      box-shadow: 0 22px 48px rgba(15,23,42,0.35);
+    }
+    .hint { margin-top: 14px; font-size: .8rem; color: #374151; opacity: .9; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="title">Para: chefinho que traz whisky 🥃😎</div>
+    <div class="subtitle">Toque no papel para abrir seu bilhete especial</div>
+
+    <div class="paper-container">
+      <div class="paper" id="paper">
+        <div class="front-text">
+          <div class="front-icon">📩</div>
+          <span>Clique para abrir</span>
+          <div style="font-size: .8rem; color:#4b5563; margin-top:2px;">
+            bilhete premium igual copo de whisky bem servido ✨
+          </div>
+        </div>
+
+        <div class="message">
+          <div class="message-text">
+            “Aproveite o hoje: é nele que sua vida vira de verdade.”<br><br>
+            E detalhe: quem entende de vida, entende de whisky. Chefinho, seu copo é quase tão estiloso quanto você. 🥃🔥
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">Se não abrir, dá outro toquinho 😉</div>
+  </div>
+
+  <audio id="paperSound" preload="auto">
+    <source src="papel.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const paper = document.getElementById("paper");
+    const paperSound = document.getElementById("paperSound");
+    let opened = false;
+
+    paper.addEventListener("click", () => {
+      if (!opened) {
+        opened = true;
+        paper.classList.add("open");
+
+        if (paperSound) {
+          try {
+            paperSound.currentTime = 0;
+            paperSound.play().catch(() => {});
+          } catch (e) {}
+        }
+      }
+    });
+  </script>
+</body>
+</html>
